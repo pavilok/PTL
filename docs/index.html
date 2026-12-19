@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Два учебных расследования PTL. Назначение, работа в терминале, отчёт и проверка защиты.">
+  <title>Демонстрация занятий · PTL</title>
+  <style>
+    :root{font:16px/1.5 "Segoe UI",Arial,sans-serif;color:#142d44;background:#eff4f8;color-scheme:light}
+    *{box-sizing:border-box}body{margin:0}a{color:#14549e;text-underline-offset:.2em}a:focus-visible,video:focus-visible{outline:3px solid #1485b9;outline-offset:4px}header{color:#eaf4ff;background:#112e4c}
+    .bar,main{max-width:1220px;margin:auto;padding-inline:clamp(18px,4vw,48px)}
+    .bar{display:flex;align-items:center;justify-content:space-between;padding-block:16px;gap:12px;flex-wrap:wrap}
+    .bar strong{font:700 22px/1 "Segoe UI",Arial,sans-serif;letter-spacing:.04em}
+    nav{display:flex;gap:8px 20px;flex-wrap:wrap}nav a{font-size:14px;color:#d4e6f4}
+    main{padding-block:clamp(28px,6vw,65px)}
+    h1{font-size:clamp(32px,5vw,54px);line-height:1.04;letter-spacing:-.045em;margin:0 0 28px}
+    .lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+    article{border:1px solid #cad7e4;background:#fff;border-radius:12px;overflow:hidden;scroll-margin-top:12px}
+    article:target{outline:3px solid #317fbd;outline-offset:3px}
+    .summary{padding:18px 20px}.meta{margin:0;color:#44617e;font-size:13px;font-weight:650;letter-spacing:.02em}
+    h2{color:#122e49;font-size:clamp(22px,2.4vw,29px);line-height:1.17;letter-spacing:-.03em;margin:7px 0 0}
+    video{display:block;width:100%;aspect-ratio:16/9;background:#071a29;object-fit:contain}
+    .details{padding:15px 20px 20px}.details p{font-size:15px;margin:0 0 12px}.details a{font-size:14px;font-weight:600}
+    @media(max-width:780px){.lessons{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  </style>
+</head>
+<body>
+  <header><div class="bar"><strong>PTL</strong><nav aria-label="Перейти к ролику"><a href="#database">Утечка базы данных</a><a href="#updates">Целостность обновлений</a></nav></div></header>
+  <main>
+    <h1>Демонстрация занятий</h1>
+    <div class="lessons">
+      <article id="database" aria-labelledby="database-title">
+        <div class="summary"><p class="meta">Учебная практика · 2:00</p><h2 id="database-title">Утечка базы данных</h2></div>
+        <video aria-labelledby="database-title" controls playsinline preload="none" poster="database.jpg"><source src="videos/database.mp4" type="video/mp4">Для воспроизведения скачайте видео по ссылке ниже.</video>
+        <div class="details"><p>Студент связывает записи трёх журналов, дорабатывает отчёт по замечанию преподавателя и проверяет, что после ограничения доступа штатные операции по-прежнему работают.</p><a href="videos/database.mp4" download>Скачать видео в MP4</a></div>
+      </article>
+      <article id="updates" aria-labelledby="updates-title">
+        <div class="summary"><p class="meta">Контрольная практика · 1:34</p><h2 id="updates-title">Целостность обновлений</h2></div>
+        <video aria-labelledby="updates-title" controls playsinline preload="none" poster="updates.jpg"><source src="videos/updates.mp4" type="video/mp4">Для воспроизведения скачайте видео по ссылке ниже.</video>
+        <div class="details"><p>Студент находит в журнале установку пакета с отозванным сертификатом, обосновывает причину и после согласования отчёта исправляет правило установки.</p><a href="videos/updates.mp4" download>Скачать видео в MP4</a></div>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

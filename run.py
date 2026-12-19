@@ -1,0 +1,19 @@
+"""Запуск локального практикума на этом компьютере."""
+import argparse
+from pathlib import Path
+
+import uvicorn
+
+from lab.app import create_app
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", type=int, default=8780)
+    args = parser.parse_args()
+    database = Path(__file__).resolve().parent / "data" / "ptl.sqlite3"
+    uvicorn.run(create_app(database), host="127.0.0.1", port=args.port)
+
+
+if __name__ == "__main__":
+    main()

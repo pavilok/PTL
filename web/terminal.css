@@ -1,0 +1,64 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI Variable", "Segoe UI", Arial, sans-serif;
+  --ink: #14324f;
+  --muted: #546b80;
+  --blue: #17599c;
+  --console: #102238;
+  --mono: "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  background: #eff3f8;
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+main { max-width: 1440px; margin: auto; padding: 18px clamp(16px,4vw,60px) 36px; }
+header, .heading, .toolbar, .editorFooter { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+header { min-height: 36px; border-bottom: 1px solid #d5dfeb; padding-bottom: 12px; }
+header a { color: var(--blue); text-underline-offset: .2em; }
+.brand { font-weight: 750; letter-spacing: .03em; }
+.heading { padding: 22px 0 8px; }
+.caption { color: var(--muted); font-weight: 600; margin: 0 0 4px; }
+h1, h2 { margin: 0; line-height: 1.16; }
+h1 { font-size: clamp(24px, 2.8vw, 40px); text-wrap: balance; }
+h2 { font-size: 22px; }
+.badge { border-radius: 999px; padding: 5px 12px; background: #dae8f7; color: #18476f; font-size: 14px; white-space: nowrap; }
+.badge.write { background: #d3efdf; color: #125334; }
+#status { min-height: 1.25em; font-size: 14px; margin: 3px 0 12px; color: var(--muted); }
+.console { color: #eaf3ff; border: 1px solid #253e57; border-radius: 14px; overflow: hidden; background: var(--console); box-shadow: 0 8px 26px #173a601a; }
+.toolbar { background: #182e47; border-bottom: 1px solid #36506b; padding: 10px 16px; }
+.toolbar strong { font: 600 14px var(--mono); white-space: nowrap; }
+.toolbar strong span { color: #8ed3c4; }
+.tools { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+button, summary { cursor: pointer; font-family: inherit; }
+button { border: 1px solid #bad0e4; border-radius: 6px; background: white; color: var(--ink); padding: 7px 12px; font-size: 14px; }
+button:disabled { opacity: .58; cursor: default; }
+.tools button { color: #cfe0ee; border-color: #47627b; background: transparent; padding: 5px 10px; }
+.tools button:hover { background: #314b65; }
+:focus-visible { outline: 3px solid #4ba9e8; outline-offset: 2px; }
+#scroll { height: clamp(260px,54vh,780px); min-width: 0; overflow: auto; padding: 16px; }
+#output pre, #guide, #buffer, #command { font: 15px/1.53 var(--mono); }
+#output pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.entry { margin-bottom: 12px; }
+#output .typed { color: #9ce1ca; }
+#commandForm { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-top: 1px solid #36506b; background: #152b42; }
+#commandForm label { font: 600 17px var(--mono); color: #9ce1ca; }
+#command { flex: 1; min-width: 0; padding: 6px 4px; color: #fff; background: transparent; border: 0; }
+#command::placeholder { color: #b4c6d6; }
+#send, #save { color: #fff; background: #145594; border-color: #497fb2; }
+details { border: 1px solid #ccd9e5; border-radius: 9px; background: #fff; margin-top: 16px; }
+summary { font-weight: 600; padding: 12px 15px; }
+#guide { margin: 0; padding: 0 16px 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
+dialog { padding: 0; width: min(840px,94vw); color: var(--ink); border: 1px solid #aec5da; border-radius: 12px; background: #fff; }
+dialog::backdrop { background: #122335ac; }
+.editorHeading, .editorFooter { padding: 12px 16px; }
+#buffer { width: 100%; height: min(48vh,520px); margin: 0; display: block; border: 0; border-block: 1px solid #687c91; padding: 12px 16px; color: #e8f4ff; background: var(--console); }
+.editorFooter { flex-wrap: wrap; gap: 8px; }
+#editStatus { flex: 1; min-width: 150px; font-size: 13px; margin: 0; color: var(--muted); }
+.sr { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+@media (max-width: 650px) {
+  .heading, .toolbar { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .tools { justify-content: flex-start; }
+  main { padding-inline: 12px; }
+  #commandForm { padding-inline: 9px; gap: 5px; }
+}

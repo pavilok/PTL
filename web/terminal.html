@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Терминал занятия · PTL</title>
+  <link rel="stylesheet" href="/terminal.css">
+  <script defer src="/terminal.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a id="back" href="/">← В кабинет</a>
+      <span class="brand">PTL</span>
+    </header>
+    <div class="heading">
+      <div><p class="caption">Терминал занятия</p><h1 id="title">Загрузка…</h1></div>
+      <span id="access" class="badge">Подключение</span>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div id="workarea" class="workarea" hidden>
+      <section class="console" aria-label="Учебный терминал">
+        <div class="toolbar">
+          <strong><span aria-hidden="true">❯</span> /etc/ptl/work</strong>
+          <div class="tools">
+            <button type="button" id="copy">Копировать вывод</button>
+            <button type="button" id="paste">Вставить</button>
+            <button type="button" id="clear">Очистить</button>
+          </div>
+        </div>
+        <div id="scroll" tabindex="0" aria-label="Вывод терминала">
+          <div id="output" role="log" aria-live="polite"></div>
+        </div>
+        <form id="commandForm" autocomplete="off">
+          <label for="command" aria-label="Команда"><span aria-hidden="true">$</span></label>
+          <input id="command" name="command" type="text" spellcheck="false" autocapitalize="off"
+                 autocomplete="off" maxlength="8500" aria-label="Введите команду" placeholder="Введите команду" disabled>
+          <button type="submit" id="send" disabled>Выполнить</button>
+        </form>
+      </section>
+      <details id="hints" hidden>
+        <summary>Подсказки к практике</summary>
+        <pre id="guide"></pre>
+      </details>
+    </div>
+    <dialog id="editor" aria-labelledby="editorTitle">
+      <form method="dialog" id="editForm">
+        <div class="editorHeading"><p class="caption">Редактор файла</p><h2 id="editorTitle"></h2></div>
+        <label for="buffer" class="sr">Содержимое файла</label>
+        <textarea id="buffer" spellcheck="false" autocapitalize="off" wrap="off"></textarea>
+        <div class="editorFooter">
+          <p id="editStatus" role="status"></p>
+          <button type="button" id="closeEdit">Закрыть</button>
+          <button type="submit" id="save">Сохранить</button>
+        </div>
+      </form>
+    </dialog>
+    <noscript>Для работы терминала включите JavaScript в браузере.</noscript>
+  </main>
+</body>
+</html>
